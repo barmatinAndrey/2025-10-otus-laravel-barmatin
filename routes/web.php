@@ -1,6 +1,7 @@
 <?php
 
 use App\Controllers\ChatGroupController;
+use App\Http\Controllers\ChatGroupCreateController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -18,8 +19,10 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::resource('/chat-groups', ChatGroupController::class);
+Route::resource('/chat-groups', ChatGroupController::class)->middleware(['auth', 'verified']);
 
-Route::post('/chat-group', action:[ChatGroupController::class, 'createChatGroup'])->name('chat-group.create');
+Route::resource('/chat-group-create', ChatGroupCreateController::class);
+
+Route::post('/chat-group-create', action:[ChatGroupCreateController::class, 'createChatGroup'])->name('chat-group.create');
 
 require __DIR__.'/auth.php';
