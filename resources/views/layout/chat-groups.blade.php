@@ -11,22 +11,6 @@
         @foreach($chatGroups as $chatGroup)
             <h1 class="h3 mb-3 fw-normal">{{ $chatGroup->name }}</h1>
         @endforeach
-            <form action="{{ route('chat-group.create') }}" method="post">
-                @csrf
-                <br>
-                <input id="groupName" size="50" type="text" name="groupName" placeholder="Введите название новой группы" />
-                <br>
-                <br>
-                <label for="users">Выберите пользователей:</label>
-                <select id="users" name="users[]" multiple>
-                    @foreach($chatUsers as $chatUser)
-                        <option value="{{ $chatUser->id }}">{{ $chatUser->name }}</option>
-                    @endforeach
-                </select>
-                <br>
-                <br>
-                <button class="btn btn-primary w-400 py-2"  type="submit" style="width: 400px">Сохранить</button>
-            </form>
     </div>
 
 @endsection
