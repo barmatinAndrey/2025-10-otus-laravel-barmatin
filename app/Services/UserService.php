@@ -2,18 +2,9 @@
 
 namespace App\Services;
 
-use App\Repositories\UserRepository;
 use Illuminate\Database\Eloquent\Collection;
 
-class UserService
+interface UserService
 {
-
-    public function __construct(private UserRepository $userRepository)
-    {
-    }
-
-    public function getAllUsers():Collection
-    {
-        return $this->userRepository->getAllUsers();
-    }
+    function getAllUsers():Collection;
 }
